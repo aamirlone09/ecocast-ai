@@ -147,18 +147,25 @@ next to each result and editable in Settings. A flat tariff produces **no** peak
 and excluded from totals to avoid double counting.
 
 ## Model evaluation
-The app computes and displays all metrics itself (**AI Energy Forecast → Model comparison**). The numbers depend entirely on your dataset,
-so none are quoted here. After running on the real UCI data you can record your results:
+The app computes and displays all metrics itself (**AI Energy Forecast → Model comparison**). The results below were read from that page
+on the real UCI dataset (one household in Sceaux, hourly energy), for a **24-hour-ahead** forecast, evaluated on the **untouched test set**.
+Values are shown as the app rounds them.
 
-| Model (test set, 24 h ahead) | MAE (kWh) | RMSE (kWh) | R² | MAPE (%) |
-|---|---|---|---|---|
-| Baseline (seasonal naïve) | *run the app* | | | |
-| Linear Regression | | | | |
-| Decision Tree | | | | |
-| Random Forest | | | | |
-| Gradient Boosting | | | | |
+| Model (test set, 24 h ahead) | MAE (kWh) | RMSE (kWh) | R² | MAPE (%) | RMSE vs baseline |
+|---|---|---|---|---|---|
+| Baseline (seasonal naïve: same hour last week) | 0.56 | 0.80 | -0.301 | 78.0 | +0.0 % |
+| Linear Regression | 0.44 | 0.60 | 0.261 | 62.9 | +24.6 % |
+| Decision Tree | 0.50 | 0.68 | 0.073 | 77.5 | +15.6 % |
+| **Random Forest** (selected) | 0.44 | 0.58 | 0.317 | 72.4 | +27.5 % |
+| Gradient Boosting | 0.43 | 0.58 | 0.328 | 68.4 | +28.1 % |
 
-A model is only useful if it beats the baseline — the dashboard shows the improvement over it explicitly.
+How to read this honestly:
+- The model is **selected on the validation set only** (lowest validation RMSE), which picked Random Forest. The test set is never used to choose.
+- Random Forest and Gradient Boosting are practically tied on the test set; the small differences should not be over-interpreted.
+- The best models reduce RMSE by about 27–28 % compared with the baseline, which is a real but moderate improvement.
+- An R² of about 0.3 means most of the hour-to-hour variation of a single household is **not** explained: one home's consumption is
+  noisy. A negative R² (the baseline) means that copying last week is worse than always predicting the average.
+- These numbers belong to this dataset and this split. Other buildings or periods will give different results.
 
 ## Installation (step by step, for beginners)
 You need **Python 3.10 or newer** ([python.org/downloads](https://www.python.org/downloads/) — on Windows tick *“Add Python to PATH”*).
@@ -210,6 +217,19 @@ leakage-free feature engineering, metrics (incl. MAPE with zeros), chronological
 cost and tariff maths, recommendation maths, anomaly detection, sustainability calculations, the database layer and PDF/CSV output.
 Tests run in temporary folders and never touch your own data.
 
+## Accounts, login and admin panel
+The app has its own login system, so every user needs an account.
+- **Create account / Log in / Log out.** The first account created becomes the **administrator**. Users can log in with username or email.
+- **Passwords** are never stored in clear text: they are salted and hashed (PBKDF2-SHA256, 200,000 iterations). An account is locked
+  for 15 minutes after 5 wrong passwords.
+- **My account** lets a user change their email and password or delete their account.
+- **Admin Panel** (administrators only): user list, disable/enable, unlock, make administrator, reset a password (temporary password,
+  changed at the next login), and an activity log.
+- **Forgot password by email** works only when an email (SMTP) account is configured, using environment variables
+  `ECOCAST_SMTP_HOST`, `_PORT`, `_USERNAME`, `_PASSWORD`, `_SENDER` or a `[smtp]` section in `.streamlit/secrets.toml`.
+  Without it, an administrator resets the password in the Admin Panel. **Never commit `secrets.toml`** (it is listed in `.gitignore`).
+- Accounts are stored in `database/users.db`, which is also ignored by Git.
+
 ## Screenshots
 | | |
 |---|---|
@@ -240,6 +260,10 @@ M&V (measurement and verification) of implemented savings, and containerised dep
 - **Sustainability reporting:** transparent Scope-2 style estimates, reduction pathways.
 - **Universities / hospitals / offices:** portfolio benchmarking across building categories.
 - **Research:** a reproducible baseline for short-term load forecasting, leakage-safe evaluation, and anomaly-detection studies.
+
+## Licence
+The ECOCAST AI source code is released under the **MIT Licence** (see `LICENSE.txt`).
+The UCI dataset is a separate work under **CC BY 4.0** and must be credited to its authors (see below).
 
 ## Acknowledgements and citation
 Dataset: Hebrail, G. & Berard, A. (2012). *Individual Household Electric Power Consumption*. UCI Machine Learning Repository. https://doi.org/10.24432/C58K54 (CC BY 4.0).
