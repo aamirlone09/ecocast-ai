@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 262 48" width="262" height="48">
+  <rect x="2" y="4" width="40" height="40" rx="11" fill="#F26A1B"/>
+  <path d="M22 10c-6 5.500-9.500 10.500-9.500 16a9.500 9.500 0 0 0 19 0c0-5.500-3.500-10.500-9.500-16z" fill="#FFF5E4"/>
+  <path d="M17.500 27.500l3.600 3.600 6.400-7.800" fill="none" stroke="#F26A1B" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="28" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="20" fill="#111111" letter-spacing="0.5">ECOCAST <tspan fill="#2F6FDB">AI</tspan></text>
+  <text x="52" y="41" font-family="Poppins, Arial, sans-serif" font-weight="500" font-size="8.500" fill="#5E5A52" letter-spacing="1.200">BUILDING ENERGY INTELLIGENCE</text>
+</svg>

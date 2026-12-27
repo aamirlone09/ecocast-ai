@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECOCAST AI – Building Energy Prediction &amp; Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary:#FFE3CC; --secondary:#2F6FDB; --bg:#FFF5E4; --surface:#FFFFFF;
+            --text:#111111; --muted:#5E5A52; --accent:#F26A1B; --border:#EBDDC3; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Poppins,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+    header { background:var(--primary); padding:64px 0 48px; text-align:center; border-bottom:1px solid var(--border); }
+    h1 { margin:0 0 8px; font-size:2.4rem; }
+    header p { margin:0 auto 24px; max-width:620px; color:var(--muted); font-size:1.1rem; }
+    .btn { display:inline-block; padding:10px 22px; margin:4px; border-radius:8px; text-decoration:none; font-weight:600;
+           background:var(--accent); color:#fff; }
+    .btn.alt { background:var(--surface); color:var(--accent); border:1px solid var(--accent); }
+    section { padding:40px 0 8px; }
+    h2 { margin:0 0 16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .card h3 { margin:0 0 6px; font-size:1.05rem; color:var(--accent); }
+    .card p { margin:0; color:var(--muted); font-size:.95rem; }
+    img { width:100%; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+    pre { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; }
+    footer { margin-top:48px; padding:24px 0; text-align:center; color:var(--muted); font-size:.9rem; border-top:1px solid var(--border); }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>ECOCAST AI</h1>
+      <p>Intelligent building energy prediction and management: forecast demand, detect anomalies, estimate cost and cut carbon.</p>
+      <a class="btn" href="#run">How to run</a>
+      <a class="btn alt" href="README.md">Read the README</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Features</h2>
+      <div class="grid">
+        <div class="card"><h3>AI Forecasting</h3><p>24-hour, 7-day and 30-day forecasts from five compared ML models.</p></div>
+        <div class="card"><h3>Anomaly Detection</h3><p>Isolation Forest finds unusual consumption, flagged as statistical, not confirmed faults.</p></div>
+        <div class="card"><h3>Cost &amp; Finance</h3><p>Flat and time-of-use tariffs, budgets and what-if scenarios.</p></div>
+        <div class="card"><h3>Recommendations</h3><p>Savings computed from your data with visible assumptions.</p></div>
+        <div class="card"><h3>Sustainability</h3><p>CO₂ footprint with a configurable emission factor.</p></div>
+        <div class="card"><h3>Reports</h3><p>PDF and CSV exports plus CSV upload for your own data.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Screenshots</h2>
+      <div class="grid">
+        <img src="docs/screenshots/01-overview.png" alt="Overview dashboard">
+        <img src="docs/screenshots/03-ai-forecast.png" alt="AI Energy Forecast">
+      </div>
+      <p style="color:var(--muted);font-size:.9rem">Screenshots use the synthetic demo dataset.</p>
+    </section>
+
+    <section id="run">
+      <h2>How to run</h2>
+      <pre>python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py</pre>
+    </section>
+
+    <section>
+      <h2>Tech stack</h2>
+      <p>Python · Streamlit · Plotly · pandas · scikit-learn · SQLite · ReportLab</p>
+      <p>Dataset: UCI Individual Household Electric Power Consumption (CC BY 4.0).</p>
+    </section>
+  </main>
+
+  <footer>ECOCAST AI · Final-year project</footer>
+</body>
+</html>
