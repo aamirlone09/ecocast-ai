@@ -206,7 +206,7 @@ and run the command again — your data, buildings and models are kept in the `d
 5. **Add your own building** — *Building Management* → *Add building* (area, occupancy and tariff make cost-per-m² and benchmarks work).
 6. **Upload your own CSV** — *Dataset Management* → *Upload CSV* → choose the date/time and consumption columns and the unit → **Validate, clean and import**.
 7. **Get a report** — *Reports & Export* → *Monthly energy report* → **Generate** → **Download**.
-8. **Set a real emission factor** — *Settings → Carbon* (the default 0.40 kg/kWh is only a placeholder).
+8. **Check the emission factor** — *Settings → Carbon*. The default is 0.0519 kg CO₂e/kWh (French average electricity mix, 2024, ADEME Base Empreinte); change it if your buildings are on another grid.
 
 ## Running the tests
 ```bash
@@ -244,7 +244,8 @@ All screenshots above show the **synthetic demo data**.
 - **Recursive forecasts accumulate error.** Accuracy is validated up to 7 days ahead; 30-day values are indicative trends and the app says so.
 - **Costs are tariff calculations**, not utility invoices (no demand charges, taxes or fixed fees). Costs from forecasts, extrapolations or what-if tariffs are labelled *Estimated*.
 - **Savings are estimates** driven by editable assumptions; they are planning figures, not guarantees. Operating hours come from per-category defaults.
-- **The emission factor default (0.40 kg/kWh) and the energy-intensity benchmarks are illustrative placeholders** — use official figures for reporting.
+- **Defaults are applied to old data.** The default tariff (EUR 0.2001/kWh, EDF Tarif Bleu base price from 1 Aug 2026, per CRE via Selectra) and emission factor (0.0519 kg CO₂e/kWh, ADEME 2024) are *today's* values applied to the 2006–2010 UCI consumption. Results show what this consumption would cost or emit today, not the real historical bill or emissions.
+- **The peak/off-peak example prices and the energy-intensity benchmarks are illustrative placeholders** — use official figures for reporting.
 - **Anomalies are statistical**, not diagnoses; the "possible explanation" is a hypothesis.
 - The UCI data is a single household, so building-level features (area, occupancy, categories) need to be entered by you; the UCI file's *building type* is residential.
 - The UCI importer is unit-tested against a file in the exact UCI layout, but the live download was not testable from the build environment (its network proxy blocked the UCI host) — if the in-app download fails on your machine, use the manual upload route described above.
