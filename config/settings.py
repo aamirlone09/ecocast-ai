@@ -100,17 +100,21 @@ CATEGORY_PROFILES = {
 DEFAULT_SETTINGS = {
     "user_name": "Energy Manager",
     "user_role": "Facilities & Sustainability",
-    "currency": "$",
+    "currency": "€",
     "default_tariff_mode": "flat",  # flat | tou
-    "default_flat_rate": 0.15,  # currency per kWh - PLACEHOLDER, set your own
+    # EDF Tarif Bleu base price, 3-6 kVA, EUR/kWh incl. taxes, from 1 Aug 2026
+    # (CRE deliberation of 15 July 2026, as reported by Selectra). Change it
+    # in Settings to match your own tariff.
+    "default_flat_rate": 0.2001,  # currency per kWh
     "default_peak_rate": 0.22,
     "default_offpeak_rate": 0.10,
     "default_peak_start": 17,
     "default_peak_end": 21,
-    # Emission factor in kg CO2e per kWh. 0.40 is an illustrative placeholder,
-    # NOT an official figure. Use your national/regional grid factor.
-    "emission_factor": 0.40,
-    "emission_factor_source": "Illustrative placeholder - replace with your local grid emission factor",
+    # Emission factor in kg CO2e per kWh: French average electricity mix, 2024
+    # (ADEME Base Empreinte / Base Carbone V23.6). Use your own grid factor
+    # if your buildings are elsewhere.
+    "emission_factor": 0.0519,
+    "emission_factor_source": "ADEME Base Empreinte, French average electricity mix 2024 (Base Carbone V23.6, element 43642)",
     "sustainability_target_pct": 15.0,
     "night_start": 0,
     "night_end": 5,
