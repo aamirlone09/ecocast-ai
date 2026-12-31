@@ -1,6 +1,6 @@
 import streamlit as st
 
-from accounts import auth, mailer
+from accounts import auth
 
 
 def finish_login(user):
@@ -35,7 +35,7 @@ if "force_change" in st.session_state:
 st.title("ECOCAST AI")
 st.caption("Building energy forecasting and management")
 
-tab_login, tab_new, tab_forgot = st.tabs(["Log in", "Create account", "Forgot password"])
+tab_login, tab_new = st.tabs(["Log in", "Create account"])
 
 # ---------------- Log in ----------------
 with tab_login:
@@ -68,34 +68,4 @@ with tab_new:
             ok, message = auth.create_user(new_name, new_email, new_pw)
             (st.success if ok else st.error)(message)
 
-# ---------------- Forgot password ----------------
-with tab_forgot:
-    if not mailer.is_configured():
-        st.info(
-            "Email sending is not set up on this server, so a code cannot be sent. "
-            "Ask an administrator to reset your password."
-        )
-    else:
-        with st.form("request_form"):
-            ask_email = st.text_input("Your account email")
-            ask = st.form_submit_button("Send me a code")
-        if ask:
-            auth.request_password_reset(ask_email)
-            st.session_state["reset_email"] = ask_email
-            st.success("If an account with that email exists, a 6-digit code was sent. It works for "
-                       f"{auth.RESET_MINUTES} minutes.")
-
-        if "reset_email" in st.session_state:
-            with st.form("confirm_form"):
-                code = st.text_input("6-digit code")
-                r1 = st.text_input("New password", type="password", key="reset_pw1")
-                r2 = st.text_input("Repeat the new password", type="password", key="reset_pw2")
-                done = st.form_submit_button("Change password", type="primary")
-            if done:
-                if r1 != r2:
-                    st.error("The two passwords are not the same.")
-                else:
-                    ok, message = auth.confirm_password_reset(st.session_state["reset_email"], code, r1)
-                    if ok:
-                        st.session_state.pop("reset_email")
-                    (st.success if ok else st.error)(message)
+st.caption("Forgot your password? Ask an administrator to reset it in the Admin Panel.")

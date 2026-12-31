@@ -225,9 +225,10 @@ The app has its own login system, so every user needs an account.
 - **My account** lets a user change their email and password or delete their account.
 - **Admin Panel** (administrators only): user list, disable/enable, unlock, make administrator, reset a password (temporary password,
   changed at the next login), and an activity log.
-- **Forgot password by email** works only when an email (SMTP) account is configured, using environment variables
-  `ECOCAST_SMTP_HOST`, `_PORT`, `_USERNAME`, `_PASSWORD`, `_SENDER` or a `[smtp]` section in `.streamlit/secrets.toml`.
-  Without it, an administrator resets the password in the Admin Panel. **Never commit `secrets.toml`** (it is listed in `.gitignore`).
+- **Forgot password:** an administrator resets the password in the Admin Panel (the user gets a temporary password and must
+  choose a new one at the next login). An email-code reset is implemented in `accounts/mailer.py` (SMTP via `ECOCAST_SMTP_*` environment
+  variables or a `[smtp]` section in `.streamlit/secrets.toml`) but it is **not shown in the login page**: it could not be verified
+  on the free Streamlit hosting (the SMTP server closed the connection). **Never commit `secrets.toml`** (it is listed in `.gitignore`).
 - Accounts are stored in `database/users.db`, which is also ignored by Git.
 
 ## Screenshots
