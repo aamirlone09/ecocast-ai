@@ -237,7 +237,9 @@ The app has its own login system, so every user needs an account.
 | ![Recommendations](docs/screenshots/07-recommendations.png) **AI Recommendations** | ![Anomalies](docs/screenshots/09-anomaly-detection.png) **Anomaly Detection** |
 | ![Sustainability](docs/screenshots/08-sustainability.png) **Sustainability** | ![Datasets](docs/screenshots/11-dataset-management.png) **Dataset Management** |
 
-All screenshots above show the **synthetic demo data**.
+All screenshots above were taken from the deployed app running on the **real UCI dataset** (Dec 2006 – Nov 2010), with the default French tariff (EUR 0.2001/kWh) and emission factor (0.0519 kg CO₂e/kWh). Those are today's values applied to 2006–2010 consumption, so costs and emissions show what that consumption would cost or emit today, not the historical bill.
+
+**Live demo:** https://ecocast-ai-aamir.streamlit.app — free hosting, so it may need a minute to wake up. The online copy starts empty: create an account (the first one becomes administrator), then open *Dataset Management → Real dataset (UCI) → Download*.
 
 ## Limitations and scientific honesty
 - **No weather, occupancy or holiday inputs.** Forecasts learn from consumption history and the calendar only; unusual weather or events are not predicted.
