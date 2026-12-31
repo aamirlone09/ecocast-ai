@@ -26,8 +26,8 @@ def render() -> None:
             c1, c2, c3 = st.columns(3)
             mode = c1.selectbox("Tariff type", ["flat", "tou"], index=0 if s["default_tariff_mode"] == "flat" else 1,
                                 format_func=lambda x: "Flat rate" if x == "flat" else "Time-of-use")
-            flat = c2.number_input("Flat rate per kWh", 0.0, 10.0, float(s["default_flat_rate"]), 0.01, format="%.3f",
-                                   help="Placeholder — enter your real tariff.")
+            flat = c2.number_input("Flat rate per kWh", 0.0, 10.0, float(s["default_flat_rate"]), 0.01, format="%.4f",
+                                   help="Default: EDF Tarif Bleu base price (France, 1 Aug 2026). Enter your own tariff.")
             peak = c3.number_input("Peak rate per kWh", 0.0, 10.0, float(s["default_peak_rate"]), 0.01, format="%.3f")
             c1, c2, c3 = st.columns(3)
             off = c1.number_input("Off-peak rate per kWh", 0.0, 10.0, float(s["default_offpeak_rate"]), 0.01, format="%.3f")
@@ -43,7 +43,7 @@ def render() -> None:
     with tabs[1]:
         with st.form("st_carbon"):
             c1, c2 = st.columns([1, 2])
-            ef = c1.number_input("Emission factor (kg CO₂e per kWh)", 0.0, 2.0, float(s["emission_factor"]), 0.01, format="%.3f")
+            ef = c1.number_input("Emission factor (kg CO₂e per kWh)", 0.0, 2.0, float(s["emission_factor"]), 0.001, format="%.4f")
             src = c2.text_input("Source of the factor", s["emission_factor_source"],
                                 help="Document where the number comes from, e.g. 'National grid average 2023, ministry report'.")
             tgt = st.slider("Annual emissions-reduction target (%)", 1.0, 60.0, float(s["sustainability_target_pct"]), 1.0)
@@ -51,8 +51,8 @@ def render() -> None:
                 db.set_settings(dict(emission_factor=ef, emission_factor_source=src, sustainability_target_pct=tgt))
                 ui.notify("Carbon settings saved")
                 st.rerun()
-        st.caption("The default 0.40 kg/kWh is an illustrative placeholder. Use the official grid factor for your country or region "
-                   "(for example from your national statistics office or the IEA).")
+        st.caption("The default is 0.0519 kg CO₂e/kWh (French average electricity mix, 2024, ADEME Base Empreinte). If your buildings are "
+                   "elsewhere, use the official grid factor for your country or region (for example from your national statistics office or the IEA).")
 
     with tabs[2]:
         with st.form("st_data"):
